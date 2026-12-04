@@ -4,7 +4,7 @@
 
     stylix = {
       enable = true;
-      image = lib.mkDefault ../../wallpapers/bierstadt-among-the-sierra-nevada-mountains.jpg;
+      image = lib.mkDefault ../../wallpapers/caspar-david-friedrich-wanderer-above-the-sea-of-fog.jpg;
       polarity = lib.mkDefault "light";
 
       fonts = {

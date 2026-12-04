@@ -37,6 +37,7 @@
       satty
       wl-clipboard
       cliphist
+      trash-cli
     ];
 
     wayland.windowManager.sway.config.startup = [

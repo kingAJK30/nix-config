@@ -16,5 +16,7 @@
         OLLAMA_CONTEXT_LENGTH = "16384";
       };
     };
+
+    systemd.services.ollama-model-loader.wantedBy = lib.mkForce [ "ollama.service" ];
   };
 }

@@ -39,6 +39,7 @@ in
       features.nvim
       features.claude
       features.ollama
+      features.coding
 
       # --- misc ---
       features.gaming

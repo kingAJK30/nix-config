@@ -1,137 +1,79 @@
 { config, inputs, ... }: {
   flake.modules.nixos.nvim = { ... }: {
-    home-manager.sharedModules = [ config.flake.modules.homeManager.nvim ];
+    home-manager.sharedModules = [
+      config.flake.modules.homeManager.nvim
+    ];
   };
 
-  flake.modules.homeManager.nvim = { pkgs, lib, ... }: {
-    imports = [ inputs.nixvim.homeModules.nixvim ];
+  flake.modules.homeManager.nvim = { pkgs, ... }: {
+    imports = [
+      inputs.lazyvim.homeManagerModules.default
+    ];
 
-    programs.nixvim = {
+    stylix.targets.neovim.enable = true;
+
+    programs.lazyvim = {
       enable = true;
-      defaultEditor = true;
-      viAlias = true;
-      vimAlias = true;
 
-      globals.mapleader = lib.mkDefault " ";
+      extras = {
+        lang = {
+          nix.enable = true;
 
-      opts = lib.mapAttrs (_: lib.mkDefault) {
-        number = true;
-        relativenumber = true;
-        shiftwidth = 2;
+          clangd = {
+            enable = true;
+            installDependencies = true;
+          };
+
+          python = {
+            enable = true;
+            installDependencies = true;
+            installRuntimeDependencies = true;
+          };
+
+          rust = {
+            enable = true;
+            installDependencies = true;
+            installRuntimeDependencies = true;
+          };
+
+          typescript = {
+            enable = true;
+            installDependencies = true;
+            installRuntimeDependencies = true;
+          };
+
+          go = {
+            enable = true;
+            installDependencies = true;
+            installRuntimeDependencies = true;
+          };
+
+          json.enable = true;
+          yaml.enable = true;
+          markdown.enable = true;
+        };
       };
-
-      keymaps = [
-        {
-          action = "<cmd>Telescope live_grep<CR>";
-          key = "<leader>g";
-        }
-      ];
 
       extraPackages = with pkgs; [
-        ripgrep
-        fd
-        tree-sitter
+        nil
         nixfmt
+        lua-language-server
       ];
 
-      autoCmd = [
-        {
-          event = "FileType";
-          pattern = "qml";
-          command = "setlocal shiftwidth=4 tabstop=4 softtabstop=4 expandtab";
+      config.options = ''
+        vim.opt.list = false
+      '';
+
+      plugins.colorscheme = ''
+        return {
+          {
+            "LazyVim/LazyVim",
+            opts = {
+              colorscheme = function() end,
+            },
+          },
         }
-      ];
-
-      plugins = {
-        web-devicons.enable = true;
-        lualine.enable = true;
-        telescope.enable = true;
-        oil.enable = true;
-        treesitter.enable = true;
-        luasnip.enable = true;
-
-        lsp = {
-          enable = true;
-          servers = {
-            nixd = {
-              enable = true;
-              settings.formatting.command = [ "nixfmt" ];
-            };
-            rust_analyzer = {
-              enable = true;
-              installCargo = true;
-              installRustc = true;
-            };
-            lua_ls = {
-              enable = true;
-              settings.diagnostics.globals = [ "vim" ];
-            };
-            ts_ls = {
-              enable = true;
-              filetypes = [
-                "javascript"
-                "javascriptreact"
-                "typescript"
-                "typescriptreact"
-              ];
-            };
-            qmlls = {
-              enable = true;
-              rootMarkers = [
-                "shell.qml"
-                ".qmlls.ini"
-                ".git"
-              ];
-            };
-            pyright.enable = true;
-            clangd.enable = true;
-            gopls.enable = true;
-            html.enable = true;
-            cssls.enable = true;
-          };
-        };
-
-        cmp = {
-          enable = true;
-          autoEnableSources = true;
-          settings = {
-            sources = [
-              { name = "nvim_lsp"; }
-              { name = "luasnip"; }
-              { name = "path"; }
-              { name = "buffer"; }
-            ];
-
-            mapping = {
-              "<CR>".__raw = "cmp.mapping.confirm({ select = true })";
-              "<Tab>".__raw = ''
-                cmp.mapping(function(fallback)
-                  local luasnip = require("luasnip")
-                  if cmp.visible() then
-                    cmp.select_next_item()
-                  elseif luasnip.expand_or_jumpable() then
-                    luasnip.expand_or_jump()
-                  else
-                    fallback()
-                  end
-                end, { "i", "s" })
-              '';
-              "<S-Tab>".__raw = ''
-                cmp.mapping(function(fallback)
-                  local luasnip = require("luasnip")
-                  if cmp.visible() then
-                    cmp.select_prev_item()
-                  elseif luasnip.jumpable(-1) then
-                    luasnip.jump(-1)
-                  else
-                    fallback()
-                  end
-                end, { "i", "s" })
-              '';
-            };
-          };
-        };
-      };
+      '';
     };
   };
 }
