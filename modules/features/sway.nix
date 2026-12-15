@@ -27,15 +27,15 @@
             "${cfg.modifier}+q" = lib.mkDefault "kill";
             "${cfg.modifier}+shift+q" = lib.mkDefault null;
 
-	    "${cfg.modifier}+space" = lib.mkDefault "exec quickshell ipc call launcher open";
+            "${cfg.modifier}+space" = lib.mkDefault "exec quickshell ipc call launcher open";
 
-	    "${cfg.modifier}+a" = lib.mkDefault "exec quickshell ipc call ask open";
+            "${cfg.modifier}+a" = lib.mkDefault "exec quickshell ipc call ask open";
 
-	    "${cfg.modifier}+c" = lib.mkDefault "exec quickshell ipc call control open";
+            "${cfg.modifier}+c" = lib.mkDefault "exec quickshell ipc call control open";
 
-	    "${cfg.modifier}+shift+escape" = lib.mkDefault "exec quickshell ipc call lock lock";
+            "${cfg.modifier}+shift+escape" = lib.mkDefault "exec quickshell ipc call lock lock";
 
-	    "${cfg.modifier}+Escape" = lib.mkDefault "exec quickshell ipc call session open";
+            "${cfg.modifier}+Escape" = lib.mkDefault "exec quickshell ipc call session open";
 
             "${cfg.modifier}+n" = lib.mkDefault "exec quickshell ipc call dnd toggle";
 

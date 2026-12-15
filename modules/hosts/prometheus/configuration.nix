@@ -11,6 +11,7 @@ in
 
       # --- core ---
       features.base
+      features.flatpak
       features.polkit
       features.amd
       features.audio

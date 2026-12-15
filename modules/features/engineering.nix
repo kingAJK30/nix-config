@@ -5,8 +5,9 @@
 
   flake.modules.homeManager.engineering = { pkgs, lib, ... }: {
     home.packages = with pkgs; [
-      bambu-studio
       openscad
     ];
+
+    services.flatpak.packages = [ "com.bambulab.BambuStudio" ];
   };
 }

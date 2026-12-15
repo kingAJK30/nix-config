@@ -8,5 +8,7 @@
     home.packages = with pkgs; [
       prismlauncher
     ];
+
+    services.flatpak.packages = [ "org.vinegarhq.Sober" ];
   };
 }

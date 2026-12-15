@@ -15,18 +15,18 @@
     services.swayidle = {
       enable = true;
       events = {
-	before-sleep = "${pkgs.quickshell}/bin/quickshell ipc call lock lock";
-	lock = "${pkgs.quickshell}/bin/quickshell ipc call lock lock";
+        before-sleep = "${pkgs.quickshell}/bin/quickshell ipc call lock lock";
+        lock = "${pkgs.quickshell}/bin/quickshell ipc call lock lock";
       };
       timeouts = [
         {
           timeout = 1800;
-	  command = "${pkgs.quickshell}/bin/quickshell ipc call lock lock";
+          command = "${pkgs.quickshell}/bin/quickshell ipc call lock lock";
         }
         {
           timeout = 3600;
-	  command = "${pkgs.sway}/bin/swaymsg \"output * power off\"";
-      resumeCommand = "${pkgs.sway}/bin/swaymsg \"output * power on\"";
+          command = "${pkgs.sway}/bin/swaymsg \"output * power off\"";
+          resumeCommand = "${pkgs.sway}/bin/swaymsg \"output * power on\"";
         }
       ];
     };
