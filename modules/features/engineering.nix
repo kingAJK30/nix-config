@@ -1,5 +1,6 @@
 { config, inputs, ... }: {
   flake.modules.nixos.engineering = { pkgs, ... }: {
+    services.flatpak.packages = [ "com.bambulab.BambuStudio" ];
     home-manager.sharedModules = [ config.flake.modules.homeManager.engineering ];
   };
 
@@ -7,7 +8,5 @@
     home.packages = with pkgs; [
       openscad
     ];
-
-    services.flatpak.packages = [ "com.bambulab.BambuStudio" ];
   };
 }

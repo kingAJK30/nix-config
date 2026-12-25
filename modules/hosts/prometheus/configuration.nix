@@ -15,6 +15,8 @@ in
       features.polkit
       features.amd
       features.audio
+      features.bluetooth
+      features.logitech
       features.fonts
       features.cli
       features.git
@@ -70,6 +72,9 @@ in
         # --- hardware / boot ---
         boot.loader.systemd-boot.enable = true;
         boot.loader.efi.canTouchEfiVariables = true;
+        # The TTY is cloned across monitors at the smallest resolution, so run
+        # the 4K Dell at 1080p there. Sway sets its own mode (_config/sway.nix).
+        boot.kernelParams = [ "video=DP-2:1920x1080@60" ];
 
         # --- basics ---
         time.timeZone = "America/Los_Angeles";

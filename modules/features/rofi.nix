@@ -6,7 +6,7 @@
   flake.modules.homeManager.rofi = { config, lib, ... }: {
     programs.rofi = {
       enable = true;
-      extraConfig = {
+      settings = {
         modi = lib.mkDefault "drun,run";
         show-icons = lib.mkDefault true;
       };

@@ -1,6 +1,6 @@
 # nix-refactor
 
-NixOS flake for host `prometheus` (user `king`, nixos-26.05), using flake-parts and import-tree.
+NixOS flake for host `prometheus` (user `king`, nixos-26.11), using flake-parts and import-tree.
 
 ## Layout
 - Every `.nix` under `modules/` is a flake-parts module, except paths starting with `_`.
