@@ -306,6 +306,27 @@
         "type": "github"
       }
     },
+    "hotrod": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798239623,
+        "narHash": "sha256-c5rToRCi+MqU7roedA7kXN2Ib8qP/vbwnFpQVZ7sbnI=",
+        "owner": "KingAJK30",
+        "repo": "hotrod",
+        "rev": "0594579d5c8ae343529514e2e6c147ef1b686156",
+        "type": "github"
+      },
+      "original": {
+        "owner": "KingAJK30",
+        "ref": "main",
+        "repo": "hotrod",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1788467110,
@@ -524,6 +545,7 @@
         "emacs-overlay": "emacs-overlay",
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
+        "hotrod": "hotrod",
         "import-tree": "import-tree",
         "lazyvim": "lazyvim",
         "nix-doom-emacs-unstraightened": "nix-doom-emacs-unstraightened",

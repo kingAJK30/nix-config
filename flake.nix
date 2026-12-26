@@ -37,6 +37,11 @@
       url = "github:KingAJK30/quickshell";
     };
 
+    hotrod = {
+      url = "github:KingAJK30/hotrod/main";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =

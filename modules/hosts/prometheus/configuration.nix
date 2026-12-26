@@ -37,6 +37,7 @@ in
       features.borders
       features.cursor
       features.quickshell
+      features.hotrod
 
       # --- development ---
       features.nvim
