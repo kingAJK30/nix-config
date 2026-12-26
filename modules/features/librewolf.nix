@@ -4,7 +4,7 @@
   };
 
   flake.modules.homeManager.librewolf =
-    { lib, options, ... }:
+    { lib, ... }:
     let
       desktopFile = "librewolf.desktop";
     in
@@ -38,11 +38,6 @@
 
           home.sessionVariables.BROWSER = lib.mkDefault "librewolf";
         }
-
-        # only wire Stylix in if the host uses it
-        (lib.mkIf (options ? stylix) {
-          stylix.targets.librewolf.profileNames = [ "default" ];
-        })
       ];
     };
 }

@@ -33,6 +33,8 @@
 
             "${cfg.modifier}+c" = lib.mkDefault "exec quickshell ipc call control open";
 
+            "${cfg.modifier}+shift+w" = lib.mkDefault "exec quickshell ipc call wallpaper open";
+
             "${cfg.modifier}+shift+escape" = lib.mkDefault "exec quickshell ipc call lock lock";
 
             "${cfg.modifier}+Escape" = lib.mkDefault "exec quickshell ipc call session open";

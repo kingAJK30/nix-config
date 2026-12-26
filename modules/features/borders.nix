@@ -3,38 +3,17 @@
     home-manager.sharedModules = [ config.flake.modules.homeManager.borders ];
   };
 
-  flake.modules.homeManager.borders =
-    { config, lib, ... }:
-    let
-      color = "#${config.lib.stylix.colors.base05}";
-      inherit (config.lib.formats.rasi) mkLiteral;
-
-      outline = {
-        border = lib.mkForce color;
-        childBorder = lib.mkForce color;
+  # Border colors come from the current theme (see quickshell.nix).
+  flake.modules.homeManager.borders = { ... }: {
+    wayland.windowManager.sway.config = {
+      window = {
+        border = 1;
+        titlebar = false;
       };
-    in
-    {
-      wayland.windowManager.sway.config = {
-        window = {
-          border = 1;
-          titlebar = false;
-        };
-        floating = {
-          border = 1;
-          titlebar = false;
-        };
-
-        colors = {
-          focused = outline;
-          focusedInactive = outline;
-          unfocused = outline;
-        };
-      };
-
-      programs.rofi.theme.window = {
-        border = lib.mkForce (mkLiteral "1px");
-        border-color = lib.mkForce (mkLiteral color);
+      floating = {
+        border = 1;
+        titlebar = false;
       };
     };
+  };
 }

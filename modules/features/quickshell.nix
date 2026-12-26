@@ -4,32 +4,24 @@
     home-manager.sharedModules = [ config.flake.modules.homeManager.quickshell ];
   };
 
-  flake.modules.homeManager.quickshell =
-    { config, ... }:
-    let
-      color = config.lib.stylix.colors.withHashtag;
-      font = config.stylix.fonts;
-    in
-    {
-      imports = [ inputs.quickshell-config.homeManagerModules.default ];
+  # Also themes the desktop: colors follow the wallpaper picked in the bar.
+  flake.modules.homeManager.quickshell = { lib, ... }: {
+    imports = [ inputs.quickshell-config.homeManagerModules.default ];
 
-      programs.quickshell.theme = {
-        wallpaper = toString config.stylix.image;
-        colors = {
-          bg = color.base00;
-          surface = color.base01;
-          dim = color.base04;
-          fg = color.base05;
-          border = color.base05;
-          accent = color.base0D;
-          red = color.base08;
-          yellow = color.base0A;
-          green = color.base0B;
+    programs.quickshell = {
+      defaultTheme = lib.mkDefault "wanderer";
+
+      # scheme: a base24 name from https://tinted-theming.github.io/tinted-gallery/
+      themes = {
+        wanderer = {
+          image = ../../wallpapers/caspar-david-friedrich-wanderer-above-the-sea-of-fog.jpg;
+          scheme = "lichen-chartreuse-light";
         };
-        fonts = {
-          mono = font.monospace.name;
-          size = font.sizes.desktop;
+        sierra-nevada = {
+          image = ../../wallpapers/bierstadt-among-the-sierra-nevada-mountains.jpg;
+          scheme = "tomorrow-night";
         };
       };
     };
+  };
 }

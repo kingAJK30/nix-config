@@ -10,7 +10,8 @@ NixOS flake for host `prometheus` (user `king`, nixos-26.11), using flake-parts 
 - Host config: `modules/hosts/prometheus/configuration.nix`. Host-specific plain NixOS
   modules live in `modules/hosts/prometheus/_config/` (auto-imported).
 - Defaults use `lib.mkDefault` so hosts can override.
-- Stylix is the single source for colors and fonts. Never hardcode either.
+- Colors come from the wallpaper theme (`programs.quickshell.themes`, applied at runtime by the
+  quickshell flake) and app fonts from `programs.quickshell.fonts`. Never hardcode either.
 
 ## Commands
 - `scripts/build`: build without switching. Safe to run.

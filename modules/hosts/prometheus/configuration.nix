@@ -29,7 +29,6 @@ in
       features.ly
       features.rofi
       features.desktop-utils
-      features.stylix
       features.foot
       features.starship
       features.thunar

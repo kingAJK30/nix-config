@@ -14,11 +14,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    stylix = {
-      url = "github:nix-community/stylix/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     lazyvim.url = "github:pfassina/lazyvim-nix";
 
     nix-doom-emacs-unstraightened = {

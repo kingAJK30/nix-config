@@ -10,8 +10,6 @@
       inputs.lazyvim.homeManagerModules.default
     ];
 
-    stylix.targets.neovim.enable = true;
-
     programs.lazyvim = {
       enable = true;
 
