@@ -27,7 +27,6 @@ in
       # --- desktop ---
       features.sway
       features.ly
-      features.rofi
       features.desktop-utils
       features.foot
       features.starship

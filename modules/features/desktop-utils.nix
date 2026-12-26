@@ -36,7 +36,6 @@
       slurp
       satty
       wl-clipboard
-      cliphist
       trash-cli
     ];
 
@@ -44,8 +43,6 @@
       {
         command = "systemctl --user import-environment WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK";
       }
-      { command = "wl-paste --type text --watch cliphist store"; }
-      { command = "wl-paste --type image --watch cliphist store"; }
     ];
   };
 }
