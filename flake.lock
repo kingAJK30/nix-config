@@ -343,11 +343,11 @@
         "schemes": "schemes"
       },
       "locked": {
-        "lastModified": 1798274194,
-        "narHash": "sha256-shvB7MeXKIx0cOo0yEN+NhBsmT1xqptCc+KqplIcX+8=",
+        "lastModified": 1798275088,
+        "narHash": "sha256-E0viHjoLgmaaXcCUJaOvcCiLHBEqu9Z63k/TwuczK3w=",
         "owner": "KingAJK30",
         "repo": "quickshell",
-        "rev": "f192eabed11fa945084797d20ca8e49d598d0187",
+        "rev": "a09dd0c34fd764aea036c65e001c1f181bee930b",
         "type": "github"
       },
       "original": {
